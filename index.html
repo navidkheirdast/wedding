@@ -150,19 +150,21 @@ body{background:radial-gradient(120% 80% at 70% 10%,#f8f4ec 0,var(--paper) 55%,v
   <p class="foot">چشم‌انتظار دیدار شما هستیم</p>
 </main></div>
 
-<script src="guests.js"></script>
 <script>
 {
   /* فهرست مهمان‌ها: کد لینک ← عنوان مهمان */
-  const GUESTS = window.GUESTS || {};
+  // نام مهمان مستقیم از خود لینک خوانده می‌شود:  ...?to=نام مهمان
+  function guestName(){
+    let n = "";
+    try { n = new URLSearchParams(location.search).get("to") || ""; } catch(e) {}
+    if (!n && location.hash.startsWith("#to=")) { try { n = decodeURIComponent(location.hash.slice(4)); } catch(e) {} }
+    return n.replace(/\s+/g," ").trim().slice(0,140);
+  }
   const fa = s => String(s).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
   function showGuest(){
-    let code = (location.hash || "").slice(1);
-    try { code = code || new URLSearchParams(location.search).get("g") || ""; } catch(e) {}
-    const g = document.getElementById("gname");
-    g.textContent = GUESTS[code] || "";
-    g.hidden = !GUESTS[code];
-    document.getElementById("sg").textContent = GUESTS[code] || "";
+    const n = guestName(), g = document.getElementById("gname");
+    g.textContent = n; g.hidden = !n;
+    document.getElementById("sg").textContent = n;
   }
   showGuest();
   addEventListener("hashchange", showGuest);
