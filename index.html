@@ -8,7 +8,7 @@
 /*
 VOICE: tender, formal, festive — one lovely object on one screen.
 IDEA: a printed Persian wedding card: deep-green oval on cream paper with a few watercolour posies.
-PICTURE: two watercolour rose bouquets (blush, pink, coral, wine) on the top-right and bottom-left corners.
+PICTURE: the couple's own watercolour flower art: a rose garland crowning the oval, a single rose at its side, a pink swag cradling its base.
 COLOUR and TYPE: paper cream, forest green, soft gold; IranNastaliq for names, verse and closing, Vazirmatn for facts.
 LAYOUT: single centred column; music player docked at the bottom; directions below the card.
 */
@@ -50,11 +50,10 @@ body{background:radial-gradient(120% 80% at 70% 10%,#f8f4ec 0,var(--paper) 55%,v
 .count:empty{display:none}
 .venue{font-size:34px;line-height:1.8;margin:30px 0 8px;color:#fff8ea}
 .addr{font-size:14px;line-height:2.2;margin:0;color:rgba(247,240,225,.88);text-wrap:balance}
-.fl{position:absolute;z-index:2;pointer-events:none;overflow:visible}
-.fl svg{display:block;width:100%;height:auto;overflow:visible;animation:bloom 1.6s cubic-bezier(.2,.8,.2,1) both}
-.fl svg{transform-origin:50% 50%}
-.fl1{width:92%;right:-34%;top:0;margin-top:-40%}.fl1 svg{animation-delay:.3s}
-.fl2{width:92%;left:-36%;bottom:0;margin-bottom:-42%}.fl2 svg{animation-delay:.7s}
+.fl{position:absolute;z-index:2;pointer-events:none;height:auto;animation:bloom 1.6s cubic-bezier(.2,.8,.2,1) both}
+.ft{width:124%;left:-12%;top:0;margin-top:-17%;transform-origin:50% 60%;animation-delay:.3s}
+.fs{width:40%;left:-25%;top:43%;transform-origin:60% 30%;animation-delay:.6s}
+.fb{width:104%;left:-2%;bottom:0;margin-bottom:-22%;transform-origin:50% 40%;animation-delay:.9s}
 .gname{text-align:center;margin:0 0 -40px;padding-left:22%;font-family:"IranNastaliq",serif;font-size:26px;line-height:1.7;color:var(--green);text-wrap:balance;animation:fade 1.2s .2s both}
 .gname[hidden]{display:none}
 @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -74,12 +73,28 @@ body{background:radial-gradient(120% 80% at 70% 10%,#f8f4ec 0,var(--paper) 55%,v
 .nav,.foot{animation:rise 1s 1.2s both}
 
 /* opening seal + music player */
-.closed .arch,.closed .fl svg,.closed .gname,.closed .nav,.closed .foot{animation-play-state:paused}
+.closed .arch,.closed .fl,.closed .gname,.closed .nav,.closed .foot{animation-play-state:paused}
 .seal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;align-content:center;gap:18px;background:radial-gradient(120% 80% at 50% 30%,#f9f5ed,var(--paper) 60%,var(--paper2));border:0;width:100%;cursor:pointer;font:inherit;color:var(--green);transition:opacity .9s,visibility .9s}
-.seal .hint{text-align:center;font-size:16px;color:var(--green);animation:pulse 2.4s ease-in-out infinite}
-.seal .sg{display:block;font:400 28px/1.7 "IranNastaliq",serif;color:var(--ink);margin-bottom:22px;padding:0 20px;text-wrap:balance}
-.seal .sg:empty{display:none}
-.seal .hint b{display:block;font:400 56px/1.6 "IranNastaliq",serif;color:var(--green);margin-bottom:6px}
+.seal{--w:min(340px,84vw)}
+.env{position:relative;width:var(--w);height:calc(var(--w)*.72);perspective:1000px;margin-top:calc(var(--w)*.2);transition:transform .8s 1.2s cubic-bezier(.4,0,.2,1)}
+.env>*{position:absolute;left:0;right:0}
+.env-back{inset:0;border-radius:6px;background:linear-gradient(180deg,#e9dcc3,#f3e9d6);box-shadow:0 24px 40px -18px rgba(60,45,25,.45)}
+.letter{left:6%;right:6%;top:7%;height:86%;z-index:2;border-radius:5px;background:linear-gradient(172deg,#3a6d5b,var(--green) 50%,var(--green2));box-shadow:0 6px 18px -8px rgba(0,0,0,.4);transition:transform 1s .55s cubic-bezier(.3,.7,.2,1);overflow:hidden}
+.letter::before{content:"";position:absolute;inset:7px;border:1px solid rgba(224,197,140,.6);border-radius:3px}
+.letter img{position:absolute;left:50%;top:50%;width:84%;height:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.env-front{inset:0;z-index:3;width:100%;height:100%}
+.to{left:12%;right:12%;bottom:5%;z-index:4;text-align:center;font:400 20px/1.65 "IranNastaliq",serif;color:#5b4630;text-wrap:balance}
+.to:empty{display:none}
+.flap{top:0;height:50%;z-index:5;transform-origin:50% 0;transition:transform .6s cubic-bezier(.4,0,.2,1),z-index 0s .3s;filter:drop-shadow(0 4px 4px rgba(70,50,25,.25))}
+.flap svg{width:100%;height:100%;display:block}
+.wax{left:50%;right:auto;top:50%;z-index:6;width:calc(var(--w)*.2);height:calc(var(--w)*.2);transform:translate(-50%,-50%);transition:transform .35s,opacity .35s;filter:drop-shadow(0 3px 4px rgba(60,10,20,.35))}
+.seal .hint{text-align:center;font-size:15px;color:var(--green);animation:pulse 2.4s ease-in-out infinite;transition:opacity .3s}
+.opening .seal{cursor:default}
+.opening .wax{transform:translate(-50%,-50%) scale(.4);opacity:0}
+.opening .flap{transform:rotateX(180deg);z-index:1}
+.opening .letter{transform:translateY(-58%)}
+.opening .env{transform:scale(1.08)}
+.opening .seal .hint{opacity:0;animation:none}
 @keyframes pulse{50%{opacity:.6}}
 .open .seal{opacity:0;visibility:hidden}
 .player{position:fixed;z-index:40;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100% - 16px));padding:6px 10px 2px;border-radius:20px;background:rgba(31,66,54,.95);color:var(--cream);box-shadow:0 10px 30px -10px rgba(0,0,0,.5);backdrop-filter:blur(6px);transition:opacity .6s .8s,transform .6s .8s}
@@ -94,13 +109,39 @@ body{background:radial-gradient(120% 80% at 70% 10%,#f8f4ec 0,var(--paper) 55%,v
 .player button.pp{background:var(--gold);color:var(--green2)}
 .player button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .player svg{width:20px;height:20px}
-@media(prefers-reduced-motion:reduce){.arch,.fl svg,.gname,.nav,.foot,.seal .hint{animation:none}}
+@media(prefers-reduced-motion:reduce){.arch,.fl,.gname,.nav,.foot,.seal .hint{animation:none}.env,.letter,.flap,.wax{transition:none}}
 @media(max-width:380px){.card{padding:22px 30px 24px 34px}.arch{padding-inline:22px}.names b{font-size:46px}.names i{font-size:27px}.verse{font-size:21px}}
 </style>
 </head>
 <body class="closed">
-<button class="seal" id="seal" type="button" aria-label="گشودن کارت دعوت">
-  <span class="hint"><em class="sg" id="sg"></em><b>صدیقه و نوید</b>برای گشودن کارت دعوت لمس کنید</span>
+<button class="seal" id="seal" type="button" aria-label="گشودن نامه‌ی دعوت">
+  <span class="env" id="env">
+    <span class="env-back"></span>
+    <span class="letter"><img src="fl-letter.webp" alt="" width="900" height="376"></span>
+    <svg class="env-front" viewBox="0 0 300 216" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="ef1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#efe3cc"/><stop offset="1" stop-color="#e4d4b6"/></linearGradient>
+        <linearGradient id="ef2" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#efe3cc"/><stop offset="1" stop-color="#e4d4b6"/></linearGradient>
+        <linearGradient id="ef3" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f7efdf"/><stop offset="1" stop-color="#eadcc2"/></linearGradient>
+      </defs>
+      <path d="M0 4Q0 0 4 0L150 112 4 216Q0 216 0 212Z" fill="url(#ef1)"/>
+      <path d="M300 4Q300 0 296 0L150 112 296 216Q300 216 300 212Z" fill="url(#ef2)"/>
+      <path d="M0 212 146 104Q150 101 154 104L300 212Q300 216 296 216H4Q0 216 0 212Z" fill="url(#ef3)" stroke="#d6c4a2" stroke-width=".8"/>
+    </svg>
+    <span class="to" id="sg"></span>
+    <span class="flap"><svg viewBox="0 0 300 119" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="ef4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6d6b8"/><stop offset="1" stop-color="#f4ead7"/></linearGradient></defs>
+      <path d="M4 0H296Q300 0 300 4L156 115Q150 119 144 115L0 4Q0 0 4 0Z" fill="url(#ef4)" stroke="#d3bf9a" stroke-width=".8"/>
+    </svg></span>
+    <svg class="wax" viewBox="0 0 100 100" aria-hidden="true">
+      <defs><radialGradient id="wx" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#c0414f"/><stop offset=".55" stop-color="#8e1f33"/><stop offset="1" stop-color="#5a0d1c"/></radialGradient></defs>
+      <path d="M50 3C62 2 70 9 80 12S97 26 96 38 99 58 93 68 84 89 72 93 58 99 46 97 26 95 17 86 3 70 4 58 1 40 7 29 20 12 30 8 40 3 50 3Z" fill="url(#wx)"/>
+      <circle cx="50" cy="50" r="31" fill="none" stroke="#e7b9a6" stroke-opacity=".55" stroke-width="2"/>
+      <path d="M50 66C37 57 31 50 31 43 31 37 36 33 41 33 45 33 48 35 50 39 52 35 55 33 59 33 64 33 69 37 69 43 69 50 63 57 50 66Z" fill="#a83244" stroke="#f0c9b4" stroke-opacity=".7" stroke-width="1.6"/>
+      <path d="M34 22Q50 14 66 22" stroke="#f0c9b4" stroke-opacity=".35" stroke-width="2" fill="none"/>
+    </svg>
+  </span>
+  <span class="hint">برای گشودن نامه لمس کنید</span>
 </button>
 
 <div class="player" id="player" role="group" aria-label="پخش آهنگ">
@@ -135,8 +176,9 @@ body{background:radial-gradient(120% 80% at 70% 10%,#f8f4ec 0,var(--paper) 55%,v
       <p class="venue nas">باغ تالار عقیق</p>
       <p class="addr">بزرگراه آزادگان، احمدآباد مستوفی،<br>میدان پارسا، باغ تالار عقیق</p>
     </section>
-    <div class="fl fl1"><svg id="fl1" viewBox="0 0 340 340" aria-hidden="true"></svg></div>
-    <div class="fl fl2"><svg id="fl2" viewBox="0 0 340 340" aria-hidden="true"></svg></div>
+    <img class="fl ft" src="fl-top.webp" alt="" width="1300" height="456">
+    <img class="fl fs" src="fl-side.webp" alt="" width="650" height="1158">
+    <img class="fl fb" src="fl-bottom.webp" alt="" width="1100" height="601">
   </div>
 
   <nav class="nav" aria-label="مسیریابی">
@@ -153,11 +195,14 @@ body{background:radial-gradient(120% 80% at 70% 10%,#f8f4ec 0,var(--paper) 55%,v
 <script>
 {
   /* فهرست مهمان‌ها: کد لینک ← عنوان مهمان */
-  // نام مهمان مستقیم از خود لینک خوانده می‌شود:  ...?to=نام مهمان
+  // نام مهمان از خود لینک خوانده می‌شود:  .../?QXrakyMdnGD
+  // هر حرف یا عبارت پرتکرار فارسی با یک نویسه‌ی انگلیسی کوتاه شده است (همان جدول فایل اکسل).
+  const MAP = {"O": "خانواده‌ی محترم", "P": "و خانواده", "Q": "جناب آقای ", "R": "سرکار خانم ", "S": "آقای ", "T": "خانم ", "U": "دکتر ", "V": "مهندس ", "W": "سیده ", "X": "سید ", "Y": "محترم", "Z": "خانواده", "a": "ا", "b": "آ", "c": "ب", "d": "پ", "e": "ت", "f": "ث", "g": "ج", "h": "چ", "i": "ح", "j": "خ", "k": "د", "l": "ذ", "m": "ر", "n": "ز", "o": "ژ", "p": "س", "q": "ش", "r": "ص", "s": "ض", "t": "ط", "u": "ظ", "v": "ع", "w": "غ", "x": "ف", "y": "ق", "z": "ک", "A": "گ", "B": "ل", "C": "م", "D": "ن", "E": "و", "F": "ه", "G": "ی", "H": "ئ", "I": "ء", "J": "أ", "K": "ؤ", "L": "ة", "M": " ", "N": "‌"};
   function guestName(){
-    let n = "";
-    try { n = new URLSearchParams(location.search).get("to") || ""; } catch(e) {}
-    if (!n && location.hash.startsWith("#to=")) { try { n = decodeURIComponent(location.hash.slice(4)); } catch(e) {} }
+    let q = location.search.slice(1) || location.hash.slice(1);
+    try { q = decodeURIComponent(q); } catch(e) {}
+    if (q.startsWith("to=")) q = q.slice(3);          // لینک‌های قدیمی
+    const n = Array.from(q, ch => MAP[ch] ?? ch).join("");
     return n.replace(/\s+/g," ").trim().slice(0,140);
   }
   const fa = s => String(s).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
@@ -176,94 +221,6 @@ body{background:radial-gradient(120% 80% at 70% 10%,#f8f4ec 0,var(--paper) 55%,v
   else if (days === 0) c.textContent = "امشب، شب جشن ماست";
 
 
-  /* ---------- دسته‌گل‌های رز آبرنگی (SVG) ---------- */
-  let sd = 5;
-  const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-  const rr = (a,b) => a + (b-a)*rnd();
-  const f = n => n.toFixed(1);
-  const PAL = { // outer-light, mid, deep, core
-    blush: ["#fde9e6","#f6c0bf","#dc8d93","#b5606d"],
-    pink:  ["#fbd3d6","#ef9aa6","#d1637a","#9c3550"],
-    coral: ["#fbb3ad","#e8616a","#bf3244","#86182b"],
-    wine:  ["#cf6c77","#9c2b3f","#6e1326","#3f0613"]
-  };
-  let DEFS = `
-  <filter id="wc" x="-20%" y="-20%" width="140%" height="140%">
-    <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="4" result="n"/>
-    <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
-    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="9" result="g"/>
-    <feColorMatrix in="g" type="matrix" values="0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 .2  0 0 0 .18 0" result="gr"/>
-    <feComposite in="gr" in2="d" operator="in" result="grain"/>
-    <feMerge><feMergeNode in="d"/><feMergeNode in="grain"/></feMerge>
-  </filter>
-  <linearGradient id="lf1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3f6b56"/><stop offset="1" stop-color="#9dbfa6"/></linearGradient>
-  <linearGradient id="lf2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2d5545"/><stop offset="1" stop-color="#6f9a80"/></linearGradient>
-  <linearGradient id="lf3" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7fa38c"/><stop offset="1" stop-color="#cfe1d1"/></linearGradient>`;
-  for (const k in PAL){
-    const [l,m,d,c] = PAL[k];
-    DEFS += `<radialGradient id="o-${k}" cx=".5" cy="1" r="1.1"><stop offset="0" stop-color="${d}"/><stop offset=".5" stop-color="${m}"/><stop offset="1" stop-color="${l}"/></radialGradient>`
-      + `<radialGradient id="m-${k}" cx=".5" cy="1" r="1.1"><stop offset="0" stop-color="${c}"/><stop offset=".55" stop-color="${d}"/><stop offset="1" stop-color="${m}"/></radialGradient>`
-      + `<radialGradient id="c-${k}" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="${c}"/><stop offset=".65" stop-color="${d}"/><stop offset="1" stop-color="${m}"/></radialGradient>`;
-  }
-  const shell = (R,w=.8) => `M0 ${f(-R*.2)}C${f(-w*R)} ${f(-R*.25)} ${f(-w*1.08*R)} ${f(-R*.95)} 0 ${f(-R)}C${f(w*1.08*R)} ${f(-R*.95)} ${f(w*R)} ${f(-R*.25)} 0 ${f(-R*.2)}Z`;
-  function rose(r, p, tilt=.84){
-    const [l,m,d,c] = PAL[p];
-    let s = `<g transform="rotate(${f(rr(0,360))}) scale(1 ${tilt})">`;
-    for (let i=0;i<7;i++) s += `<path transform="rotate(${f(i*360/7+rr(-10,10))})" d="${shell(r*rr(.92,1.04),.8)}" fill="url(#o-${p})" stroke="${c}" stroke-opacity=".35" stroke-width="1" opacity=".95"/>`;
-    for (let i=0;i<6;i++) s += `<path transform="rotate(${f(25+i*60+rr(-8,8))})" d="${shell(r*rr(.68,.76),.74)}" fill="url(#m-${p})" stroke="${c}" stroke-opacity=".35" stroke-width=".9" opacity=".92"/>`;
-    s += `<circle r="${f(r*.5)}" fill="url(#c-${p})"/>`;
-    let a0 = rr(0,360);
-    for (let i=0;i<7;i++){
-      const ri = r*.47*(1 - i*.12), span = 195 - i*8;
-      const a1 = a0*Math.PI/180, a2 = (a0+span)*Math.PI/180;
-      const pt = (rad,a,dy=0) => `${f(rad*Math.cos(a))} ${f(rad*Math.sin(a)+dy)}`;
-      s += `<path d="M${pt(ri,a1)}A${f(ri)} ${f(ri)} 0 1 1 ${pt(ri,a2)}Q${pt(ri*.55,(a1+a2)/2,-ri*.1)} ${pt(ri,a1)}Z" fill="${i<3?m:d}" stroke="${l}" stroke-opacity=".7" stroke-width="1"/>`;
-      a0 += 105 + rr(-15,15);
-    }
-    return s + `<circle r="${f(r*.05)}" fill="${c}" opacity=".8"/></g>`;
-  }
-  function bud(r, p){
-    const [l,m,d,c] = PAL[p];
-    return `<path d="M0 ${f(r*2.6)}Q${f(r*.2)} ${f(r*1.6)} 0 ${f(r*.6)}" stroke="#5f8a70" stroke-width="1.3" fill="none"/>`
-      + `<path d="M0 ${f(r*.7)}C${f(-r*.95)} ${f(r*.4)} ${f(-r*.75)} ${f(-r*.9)} 0 ${f(-r*1.2)}C${f(r*.75)} ${f(-r*.9)} ${f(r*.95)} ${f(r*.4)} 0 ${f(r*.7)}Z" fill="url(#o-${p})" stroke="${c}" stroke-opacity=".4"/>`
-      + `<path d="M${f(-r*.3)} ${f(-r*.6)}Q0 ${f(-r*.2)} ${f(r*.35)} ${f(-r*.9)}" stroke="${d}" stroke-width="1" fill="none" opacity=".7"/>`
-      + `<path d="M0 ${f(r*.8)}C${f(-r*.9)} ${f(r*.5)} ${f(-r*.9)} ${f(-r*.1)} ${f(-r*.55)} ${f(-r*.3)}C${f(-r*.5)} ${f(r*.2)} ${f(-r*.2)} ${f(r*.5)} 0 ${f(r*.8)}ZM0 ${f(r*.8)}C${f(r*.9)} ${f(r*.5)} ${f(r*.9)} ${f(-r*.1)} ${f(r*.55)} ${f(-r*.3)}C${f(r*.5)} ${f(r*.2)} ${f(r*.2)} ${f(r*.5)} 0 ${f(r*.8)}Z" fill="url(#lf1)"/>`;
-  }
-  function leaf(L, g){
-    const w = L*.26, b = rr(-.15,.15)*L;
-    return `<path d="M0 0C${f(-w)} ${f(-L*.2)} ${f(-w*1.1+b)} ${f(-L*.7)} ${f(b)} ${f(-L)}C${f(w*1.1+b)} ${f(-L*.7)} ${f(w)} ${f(-L*.2)} 0 0Z" fill="url(#${g})" opacity=".92"/>`
-      + `<path d="M0 0Q${f(b*.7)} ${f(-L*.5)} ${f(b)} ${f(-L*.97)}" stroke="#eaf2e6" stroke-opacity=".55" stroke-width="1" fill="none"/>`;
-  }
-  function sprig(L){
-    let s = `<path d="M0 0Q${f(L*.12)} ${f(-L*.5)} 0 ${f(-L)}" stroke="#6d8f78" stroke-width="1.2" fill="none"/>`;
-    for (let i=2;i<=7;i++){ const y = -L*i/7.5, q = i%2?1:-1;
-      s += `<path d="M0 ${f(y)}l${f(q*L*.13)} ${f(-L*.06)}" stroke="#6d8f78" stroke-width=".9"/><ellipse cx="${f(q*L*.15)}" cy="${f(y-L*.07)}" rx="${f(L*.05)}" ry="${f(L*.034)}" transform="rotate(${q*-30} ${f(q*L*.15)} ${f(y-L*.07)})" fill="url(#lf3)"/>`; }
-    return s;
-  }
-  function berries(L){
-    let s = `<path d="M0 0Q${f(-L*.1)} ${f(-L*.5)} 0 ${f(-L)}" stroke="#7d8f6a" stroke-width="1" fill="none"/>`;
-    for (let i=3;i<=8;i++){ const y=-L*i/8, q=i%2?1:-1; s += `<path d="M0 ${f(y)}l${f(q*L*.09)} ${f(-L*.05)}" stroke="#7d8f6a" stroke-width=".7"/><circle cx="${f(q*L*.1)}" cy="${f(y-L*.055)}" r="${f(L*.028)}" fill="#c8818a"/>`; }
-    return s;
-  }
-  const at = (x,y,rot,body) => `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)})">${body}</g>`;
-
-  // an elongated bouquet centred on (170,170), long axis vertical
-  function bouquet(seed, mix){
-    sd = seed;
-    const cx = 170, cy = 170, parts = [];
-    for (const [a,L,g] of [[-12,150,"lf1"],[18,135,"lf2"],[-40,110,"lf2"],[45,100,"lf1"],[168,150,"lf2"],[-165,135,"lf1"],[140,105,"lf1"],[-135,100,"lf2"],[80,80,"lf3"],[-80,85,"lf3"]])
-      parts.push(at(cx+rr(-6,6), cy+rr(-6,6), a+rr(-6,6), leaf(L,g)));
-    parts.push(at(cx-10,cy-20,-25,sprig(150)), at(cx+12,cy+20,160,sprig(140)), at(cx+8,cy-15,28,berries(120)), at(cx-12,cy+15,-150,berries(110)));
-    parts.push(at(cx+30,cy-95,15,bud(13,mix[3])), at(cx-28,cy+100,-170,bud(12,mix[3])));
-    parts.push(at(cx-4,cy-58,0,rose(36,mix[2])));
-    parts.push(at(cx+34,cy+30,0,rose(42,mix[1])));
-    parts.push(at(cx-30,cy+48,0,rose(38,mix[3])));
-    parts.push(at(cx-8,cy-8,0,rose(54,mix[0])));
-    return parts.join("");
-  }
-  const put = (id, rot, body) => { document.getElementById(id).innerHTML = `<defs>${DEFS}</defs><g filter="url(#wc)" transform="rotate(${rot} 170 170)">${body}</g>`; };
-  put("fl1",  40, bouquet(5,  ["blush","wine","pink","coral"]));
-  put("fl2", 215, bouquet(23, ["pink","coral","blush","wine"]));
 
   /* ---------- فهرست پخش ---------- */
   const TRACKS = [
@@ -290,9 +247,13 @@ body{background:radial-gradient(120% 80% at 70% 10%,#f8f4ec 0,var(--paper) 55%,v
   }
   load(0, false); sync();
 
+  let opened = false;
   document.getElementById("seal").addEventListener("click", () => {
-    document.body.classList.remove("closed"); document.body.classList.add("open");
-    tryPlay();
+    if (opened) return; opened = true;
+    tryPlay();                                   // must start inside the tap
+    const slow = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.body.classList.add("opening");
+    setTimeout(() => { document.body.classList.remove("closed"); document.body.classList.add("open"); }, slow ? 2000 : 0);
   });
   document.getElementById("pp").addEventListener("click", () => { song.paused ? tryPlay() : song.pause(); });
   document.getElementById("prev").addEventListener("click", () => {
