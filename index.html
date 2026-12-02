@@ -192,6 +192,7 @@ body{background:radial-gradient(120% 80% at 70% 10%,#f8f4ec 0,var(--paper) 55%,v
   <p class="foot">چشم‌انتظار دیدار شما هستیم</p>
 </main></div>
 
+<script src="playlist.js"></script>
 <script>
 {
   /* فهرست مهمان‌ها: کد لینک ← عنوان مهمان */
@@ -223,9 +224,9 @@ body{background:radial-gradient(120% 80% at 70% 10%,#f8f4ec 0,var(--paper) 55%,v
 
 
   /* ---------- فهرست پخش ---------- */
-  const TRACKS = [
-    { src: "gole-aroos.mp3",   title: "گل عروس", artist: "عارف" },
-    { src: "aroos-martik.mp3", title: "عروس",    artist: "مارتیک" },
+  const TRACKS = (Array.isArray(window.PLAYLIST) && window.PLAYLIST.length) ? window.PLAYLIST : [
+    { src: "gole-aroos.mp3",   title: "گل عروس",   artist: "عارف" },
+    { src: "aroos-martik.mp3", title: "عروس",      artist: "مارتیک" },
     { src: "aghaye-damad.mp3", title: "آقای داماد", artist: "مارتیک" }
   ];
   const song = document.getElementById("song"), ppi = document.getElementById("ppi");
