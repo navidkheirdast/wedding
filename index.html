@@ -28,7 +28,7 @@ body{background:radial-gradient(120% 80% at 70% 10%,#f8f4ec 0,var(--paper) 55%,v
 .card{max-width:460px;margin:0 auto;padding:26px 40px 30px 40px}
 .wrap{margin-top:100px}
 .wrap{position:relative}
-.arch{position:relative;z-index:1;background:linear-gradient(172deg,#3a6d5b 0%,var(--green) 45%,var(--green2) 100%);border-radius:999px;padding:40% 30px 160px;text-align:center;color:var(--cream);box-shadow:0 30px 55px -26px rgba(25,55,45,.7),0 2px 0 rgba(255,255,255,.22) inset}
+.arch{position:relative;z-index:1;background:linear-gradient(172deg,#3a6d5b 0%,var(--green) 45%,var(--green2) 100%);border-radius:999px;padding:34% 30px 160px;text-align:center;color:var(--cream);box-shadow:0 30px 55px -26px rgba(25,55,45,.7),0 2px 0 rgba(255,255,255,.22) inset}
 .arch::before{content:"";position:absolute;inset:9px;border:1px solid rgba(224,197,140,.45);border-radius:999px;pointer-events:none}
 .nas{font-family:"IranNastaliq","Noto Nastaliq Urdu",Vazirmatn,serif;font-weight:400}
 .basm{font-size:26px;color:var(--gold);line-height:1.8;margin:0 0 26px}
@@ -51,9 +51,8 @@ body{background:radial-gradient(120% 80% at 70% 10%,#f8f4ec 0,var(--paper) 55%,v
 .venue{font-size:34px;line-height:1.8;margin:30px 0 8px;color:#fff8ea}
 .addr{font-size:14px;line-height:2.2;margin:0;color:rgba(247,240,225,.88);text-wrap:balance}
 .fl{position:absolute;z-index:2;pointer-events:none;height:auto;animation:bloom 1.6s cubic-bezier(.2,.8,.2,1) both}
-.ft{width:124%;left:-12%;top:0;margin-top:-17%;transform-origin:50% 60%;animation-delay:.3s}
-.fs{width:40%;left:-25%;top:43%;transform-origin:60% 30%;animation-delay:.6s}
-.fb{width:104%;left:-2%;bottom:0;margin-bottom:-22%;transform-origin:50% 40%;animation-delay:.9s}
+.fs{width:50%;right:-17%;top:0;margin-top:-30%;transform-origin:40% 30%;animation-delay:.4s}
+.fb{width:104%;left:-2%;bottom:0;margin-bottom:-22%;transform-origin:50% 40%;animation-delay:.8s}
 .gname{text-align:center;margin:0 0 -40px;padding-left:22%;font-family:"IranNastaliq",serif;font-size:26px;line-height:1.7;color:var(--green);text-wrap:balance;animation:fade 1.2s .2s both}
 .gname[hidden]{display:none}
 @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -176,7 +175,6 @@ body{background:radial-gradient(120% 80% at 70% 10%,#f8f4ec 0,var(--paper) 55%,v
       <p class="venue nas">باغ تالار عقیق</p>
       <p class="addr">بزرگراه آزادگان، احمدآباد مستوفی،<br>میدان پارسا، باغ تالار عقیق</p>
     </section>
-    <img class="fl ft" src="fl-top.webp" alt="" width="1300" height="456">
     <img class="fl fs" src="fl-side.webp" alt="" width="650" height="1158">
     <img class="fl fb" src="fl-bottom.webp" alt="" width="1100" height="601">
   </div>
@@ -233,17 +231,29 @@ body{background:radial-gradient(120% 80% at 70% 10%,#f8f4ec 0,var(--paper) 55%,v
   const seek = document.getElementById("seek"), tm = document.getElementById("tm"), ttl = document.getElementById("ttl");
   const PLAY = '<path d="M8 5v14l11-7z"/>', PAUSE = '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';
   const mmss = t => isFinite(t) ? Math.floor(t/60) + ":" + String(Math.floor(t%60)).padStart(2,"0") : "0:00";
-  let cur = 0, dragging = false;
+  let cur = 0, dragging = false, wantPlay = false, fails = 0;
   const sync = () => { ppi.innerHTML = song.paused ? PLAY : PAUSE; };
-  const tryPlay = () => { const p = song.play(); if (p && p.catch) p.catch(sync); };
+  const tryPlay = () => {
+    wantPlay = true;
+    const p = song.play();
+    if (p && p.catch) p.catch(err => {
+      sync();
+      // some phones refuse play() while the new file is still loading: try again once it can play
+      if (err && err.name !== "NotAllowedError") song.addEventListener("canplay", () => { if (wantPlay) song.play().catch(sync); }, { once: true });
+    });
+  };
   function load(i, play){
     cur = (i + TRACKS.length) % TRACKS.length;
     const t = TRACKS[cur];
     song.src = t.src;
+    song.autoplay = !!play;
+    song.load();
     ttl.textContent = "";
     ttl.append(fa(cur+1) + ". " + t.title);
     const a = document.createElement("small"); a.textContent = t.artist; ttl.append(a);
     seek.value = 0; tm.textContent = "0:00 / 0:00";
+    if ("mediaSession" in navigator && window.MediaMetadata)
+      navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: t.artist, album: "عروسی صدیقه و نوید" });
     if (play) tryPlay();
   }
   load(0, false); sync();
@@ -256,7 +266,7 @@ body{background:radial-gradient(120% 80% at 70% 10%,#f8f4ec 0,var(--paper) 55%,v
     document.body.classList.add("opening");
     setTimeout(() => { document.body.classList.remove("closed"); document.body.classList.add("open"); }, slow ? 2000 : 0);
   });
-  document.getElementById("pp").addEventListener("click", () => { song.paused ? tryPlay() : song.pause(); });
+  document.getElementById("pp").addEventListener("click", () => { if (song.paused) tryPlay(); else { wantPlay = false; song.pause(); } });
   document.getElementById("prev").addEventListener("click", () => {
     if (song.currentTime > 3) song.currentTime = 0; else load(cur-1, true);
   });
@@ -271,7 +281,15 @@ body{background:radial-gradient(120% 80% at 70% 10%,#f8f4ec 0,var(--paper) 55%,v
     tm.textContent = mmss(song.currentTime) + " / " + mmss(song.duration);
   });
   song.addEventListener("loadedmetadata", () => { tm.textContent = "0:00 / " + mmss(song.duration); });
-  song.addEventListener("ended", () => load(cur+1, true));
+  // پلی‌لیست: پایان هر آهنگ ← آهنگ بعدی
+  song.addEventListener("ended", () => { fails = 0; load(cur+1, true); });
+  song.addEventListener("playing", () => { fails = 0; });
+  song.addEventListener("error", () => { if (wantPlay && ++fails < TRACKS.length) load(cur+1, true); });
+  if ("mediaSession" in navigator) {
+    const ms = navigator.mediaSession, h = (a,f) => { try { ms.setActionHandler(a,f); } catch(e) {} };
+    h("play", () => tryPlay()); h("pause", () => { wantPlay = false; song.pause(); });
+    h("nexttrack", () => load(cur+1, true)); h("previoustrack", () => load(cur-1, true));
+  }
   song.addEventListener("play", sync); song.addEventListener("pause", sync);
 }
 </script>
