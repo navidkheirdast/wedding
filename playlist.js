@@ -4,8 +4,8 @@
    - title: نام آهنگ و artist: خواننده — به فارسی، همان‌طور که روی کارت نمایش داده می‌شود
    - بعد از هر خط به جز آخری، ویرگول (,) بگذارید. */
 window.PLAYLIST = [
+  { src: "aroos-martik.mp3", title: "عروس",      artist: "مارتیک" }, 
   { src: "gole-aroos.mp3",   title: "گل عروس",   artist: "عارف" },
-  { src: "aroos-martik.mp3", title: "عروس",      artist: "مارتیک" },
   { src: "aghaye-damad.mp3", title: "آقای داماد", artist: "مارتیک" },
   { src: "Moein-Tannaz.mp3", title: "طناز",     artist: "معین" }
 ];
