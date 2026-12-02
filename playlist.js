@@ -10,5 +10,5 @@ window.PLAYLIST = [
   { src: "Shahram-Shabpareh-Aroosi.mp3", title: "عروسی",     artist: "شهرام شب‌پره" },
   { src: "Kouros-Mahe-Assal.mp3", title: "ماه عسل",     artist: "کوروس" },
   { src: "Faramarz-Assef-Aroose-Mahtab.mp3", title: "عروس مهتاب",     artist: "فرامرز آصف" },
-  { src: "Sami-Beigi-Yeki-Bood-Yeki-Nabood.mp3", title: "یکی بود یکی نبود",     artist: "سامی بیگی" }, 
+  { src: "Sami-Beigi-Yeki-Bood-Yeki-Nabood.mp3", title: "یکی بود یکی نبود",     artist: "سامی بیگی" } 
 ];
