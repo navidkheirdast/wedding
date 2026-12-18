@@ -216,11 +216,18 @@ body{background:radial-gradient(120% 80% at 70% 10%,#f8f4ec 0,var(--paper) 55%,v
   showGuest();
   addEventListener("hashchange", showGuest);
 
-  const target = new Date("2026-12-19T19:00:00+03:30");
-  const days = Math.ceil((new Date(target).setHours(0,0,0,0) - new Date().setHours(0,0,0,0)) / 86400000);
+  // روزشمار بر اساس تاریخ تهران (۲۸ آذر ۱۴۰۵ = ۱۹ دسامبر ۲۰۲۶)، هر جای دنیا که کارت باز شود
+  const tehranToday = (() => {
+    try {
+      const p = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tehran", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+      return Date.UTC(+p.slice(0,4), +p.slice(5,7) - 1, +p.slice(8,10));
+    } catch (e) { const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()); }
+  })();
+  const days = Math.round((Date.UTC(2026, 11, 19) - tehranToday) / 86400000);
   const c = document.getElementById("count");
   if (days > 0) c.textContent = fa(days) + " روز تا جشن";
-  else if (days === 0) c.textContent = "امشب، شب جشن ماست";
+  else if (days === 0) c.textContent = "امروز";
+  else c.textContent = fa(-days) + " روز گذشته";
 
 
 
